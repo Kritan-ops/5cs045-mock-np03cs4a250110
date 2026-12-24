@@ -1,13 +1,33 @@
+
 body {
-  background-color: lightblue;
+    background-color: lightblue;
+    font-family: Verdana, sans-serif;
 }
 
 h1 {
-  color: green;
-  text-align: center;
+    color: green;
+    text-align: center;
 }
 
-p {
-  font-family: verdana;
-  font-size: 20px;
+.card {
+    background-color: white;
+    width: 250px;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.container {
+    padding: 15px;
+}
+
+
+.card h4 {
+    margin: 5px 0;
+    font-size: 20px;
+}
+
+.card p {
+    font-size: 16px;
 }

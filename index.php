@@ -1,44 +1,38 @@
+
 <?php
 require 'connection.php';
 
-$stmt = $pdo -> query("Select * From exam_movie;");
-$stmt -> fetchall();
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $id= trim($_POST["id"] ?? "");
-  $title = trim($_POST["title"] ?? "");
-  $rating = trim($_POST["rating"] ?? "");
-
-  $sql = "INSERT INTO exam_movie (id, title, rating) VALUES (?, ?, ?)";
-  $stmt = $pdo->prepare($sql);
-
-
-  $stmt->execute(['id, title, rating']);
-  header('location : index.php');
-  exit;
-};
+$sql = "SELECT * FROM exam_movie";
+$stmt = $pdo->query($sql);
+$exam_movie = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="index.css">
-	<title h1>Movies</title>
-  <h2><a href="add.php">add</a></h2>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="index.css">
+    <title>Movies</title>
 </head>
 <body>
-  
-	<div class="card">
+
+    <h2><a href="add.php">Add Movie</a></h2>
+
     <?php foreach ($exam_movie as $movie): ?>
-  <img src="img_avatar.png" alt="Avatar" style="width:100%">
-  <div class="container">
-    <h4><b>John Doe</b></h4>
-    <p>Architect & Engineer</p>
-  </div>
-</div>
- <?php endforeach; ?>
+
+        <div class="card">
+            <div class="container">
+                <h4>
+                    <?php echo htmlspecialchars($movie['title']); ?>
+                </h4>
+
+                <p>Rating: <?php echo htmlspecialchars($movie['rating']); ?></p>
+                <p>ID: <?php echo htmlspecialchars($movie['id']); ?></p>
+            </div>
+        </div>
+
+    <?php endforeach; ?>
+
 </body>
-<p><a href="add.php">php</p>
 </html>
